@@ -1,0 +1,6758 @@
+[
+{
+"category": "Essentials",
+"rules": {
+"name": "Recently Played",
+"comment": "Tracks played in the last 30 days",
+"all": [
+{
+"inTheLast": {
+"lastplayed": 30
+}
+}
+],
+"sort": "lastplayed",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Essentials",
+"rules": {
+"name": "Recently Added",
+"comment": "Tracks added to the library in the last 30 days",
+"all": [
+{
+"inTheLast": {
+"dateadded": 30
+}
+}
+],
+"sort": "dateadded",
+"order": "desc",
+"limit": 200
+}
+},
+{
+"category": "Essentials",
+"rules": {
+"name": "Most Played",
+"comment": "Your top 100 most-played tracks of all time",
+"all": [
+{
+"gt": {
+"playcount": 0
+}
+}
+],
+"sort": "playcount",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Essentials",
+"rules": {
+"name": "Never Played",
+"comment": "Tracks you haven't listened to yet",
+"all": [
+{
+"is": {
+"playcount": 0
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Essentials",
+"rules": {
+"name": "Loved Tracks",
+"comment": "All your favourited tracks, newest first",
+"all": [
+{
+"is": {
+"loved": true
+}
+}
+],
+"sort": "dateloved",
+"order": "desc",
+"limit": 500
+}
+},
+{
+"category": "Essentials",
+"rules": {
+"name": "Top Rated",
+"comment": "Tracks rated 4 stars or higher",
+"all": [
+{
+"gt": {
+"rating": 3
+}
+}
+],
+"sort": "rating",
+"order": "desc",
+"limit": 200
+}
+},
+{
+"category": "Discovery",
+"rules": {
+"name": "Fresh Blood",
+"comment": "Added in the last 7 days and never played — your unheard new arrivals",
+"all": [
+{
+"inTheLast": {
+"dateadded": 7
+}
+},
+{
+"is": {
+"playcount": 0
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Discovery",
+"rules": {
+"name": "Vinyl Roulette",
+"comment": "50 completely random tracks — spin the wheel",
+"all": [
+{
+"gt": {
+"duration": 0
+}
+}
+],
+"sort": "random",
+"limit": 50
+}
+},
+{
+"category": "Discovery",
+"rules": {
+"name": "One-Hit Wonders",
+"comment": "Tracks you've played exactly once — give them a second chance",
+"all": [
+{
+"is": {
+"playcount": 1
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Discovery",
+"rules": {
+"name": "Album Openers",
+"comment": "Track 1 from every album — first impressions only",
+"all": [
+{
+"is": {
+"tracknumber": 1
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Rediscovery",
+"rules": {
+"name": "Forgotten Gems",
+"comment": "Loved or highly-rated tracks you haven't played in 6+ months",
+"all": [
+{
+"any": [
+{
+"is": {
+"loved": true
+}
+},
+{
+"gt": {
+"rating": 3
+}
+}
+]
+},
+{
+"notInTheLast": {
+"lastplayed": 180
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Rediscovery",
+"rules": {
+"name": "Comebacks",
+"comment": "Played 5+ times but not in the last 6 months — old favourites gathering dust",
+"all": [
+{
+"gt": {
+"playcount": 4
+}
+},
+{
+"notInTheLast": {
+"lastplayed": 180
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Rediscovery",
+"rules": {
+"name": "Buried Treasure",
+"comment": "Added over a year ago and never played — lost in the stacks",
+"all": [
+{
+"notInTheLast": {
+"dateadded": 365
+}
+},
+{
+"is": {
+"playcount": 0
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Moods & Vibes",
+"rules": {
+"name": "Long Drives",
+"comment": "Epic tracks over 6 minutes — settle in for the ride",
+"all": [
+{
+"gt": {
+"duration": 360
+}
+}
+],
+"sort": "duration",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Moods & Vibes",
+"rules": {
+"name": "Short & Sweet",
+"comment": "Quick hits under 3 minutes",
+"all": [
+{
+"lt": {
+"duration": 180
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Moods & Vibes",
+"rules": {
+"name": "Deep Cuts",
+"comment": "Tracks 5+ on the album — beyond the singles",
+"all": [
+{
+"gt": {
+"tracknumber": 4
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Moods & Vibes",
+"rules": {
+"name": "Slow Burners",
+"comment": "Tracks under 100 BPM — chill, downtempo, mellow",
+"all": [
+{
+"lt": {
+"bpm": 100
+}
+},
+{
+"gt": {
+"bpm": 0
+}
+}
+],
+"sort": "bpm",
+"order": "asc",
+"limit": 100
+}
+},
+{
+"category": "Moods & Vibes",
+"rules": {
+"name": "Bangers Only",
+"comment": "High-energy tracks over 140 BPM",
+"all": [
+{
+"gt": {
+"bpm": 140
+}
+}
+],
+"sort": "bpm",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Quality & Format",
+"rules": {
+"name": "FLAC Attack",
+"comment": "Lossless FLAC files only — audiophile approved",
+"all": [
+{
+"is": {
+"filetype": "flac"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Quality & Format",
+"rules": {
+"name": "Hi-Res Audio",
+"comment": "24-bit or higher — studio master quality",
+"all": [
+{
+"gt": {
+"bitdepth": 16
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Quality & Format",
+"rules": {
+"name": "Lossy Leftovers",
+"comment": "Tracks under 320kbps — candidates for upgrade",
+"all": [
+{
+"lt": {
+"bitrate": 320
+}
+}
+],
+"sort": "+artist,+album,+tracknumber"
+}
+},
+{
+"category": "Decades",
+"rules": {
+"name": "60s Classics",
+"comment": "Everything from 1960–1969",
+"all": [
+{
+"inTheRange": {
+"year": [
+1960,
+1969
+]
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Decades",
+"rules": {
+"name": "70s Classics",
+"comment": "Everything from 1970–1979",
+"all": [
+{
+"inTheRange": {
+"year": [
+1970,
+1979
+]
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Decades",
+"rules": {
+"name": "80s Classics",
+"comment": "Everything from 1980–1989",
+"all": [
+{
+"inTheRange": {
+"year": [
+1980,
+1989
+]
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Decades",
+"rules": {
+"name": "90s Classics",
+"comment": "Everything from 1990–1999",
+"all": [
+{
+"inTheRange": {
+"year": [
+1990,
+1999
+]
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Decades",
+"rules": {
+"name": "2000s Classics",
+"comment": "Everything from 2000–2009",
+"all": [
+{
+"inTheRange": {
+"year": [
+2000,
+2009
+]
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Decades",
+"rules": {
+"name": "2010s Classics",
+"comment": "Everything from 2010–2019",
+"all": [
+{
+"inTheRange": {
+"year": [
+2010,
+2019
+]
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Complex / Nested",
+"rules": {
+"name": "80s Gold",
+"comment": "Loved or highly-rated tracks from the 1980s (nested logic)",
+"all": [
+{
+"any": [
+{
+"is": {
+"loved": true
+}
+},
+{
+"gt": {
+"rating": 3
+}
+}
+]
+},
+{
+"inTheRange": {
+"year": [
+1980,
+1989
+]
+}
+}
+],
+"sort": "year",
+"order": "desc",
+"limit": 50
+}
+},
+{
+"category": "Complex / Nested",
+"rules": {
+"name": "The Collector",
+"comment": "Played 10+ times AND (loved OR rated 4+) — your true obsessions",
+"all": [
+{
+"gt": {
+"playcount": 9
+}
+},
+{
+"any": [
+{
+"is": {
+"loved": true
+}
+},
+{
+"gt": {
+"rating": 3
+}
+}
+]
+}
+],
+"sort": "playcount",
+"order": "desc"
+}
+},
+{
+"category": "Complex / Nested",
+"rules": {
+"name": "Guilty Pleasures",
+"comment": "High play count but never loved or rated — your secret shames",
+"all": [
+{
+"gt": {
+"playcount": 5
+}
+},
+{
+"isNot": {
+"loved": true
+}
+},
+{
+"is": {
+"rating": 0
+}
+}
+],
+"sort": "playcount",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Complex / Nested",
+"rules": {
+"name": "Compilation Cuts",
+"comment": "Tracks from compilation albums you've loved or played often",
+"all": [
+{
+"is": {
+"compilation": true
+}
+},
+{
+"any": [
+{
+"is": {
+"loved": true
+}
+},
+{
+"gt": {
+"playcount": 3
+}
+}
+]
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Complex / Nested",
+"rules": {
+"name": "Peak Album Experience",
+"comment": "Loved tracks from their original disc 1, ordered by album then track",
+"all": [
+{
+"is": {
+"loved": true
+}
+},
+{
+"is": {
+"discnumber": 1
+}
+}
+],
+"sort": "+albumartist,+album,+tracknumber"
+}
+},
+{
+"category": "Complex / Nested",
+"rules": {
+"name": "The Graveyard",
+"comment": "Tracks added over 2 years ago, played once or never, and not loved — do they deserve to stay?",
+"all": [
+{
+"notInTheLast": {
+"dateadded": 730
+}
+},
+{
+"lt": {
+"playcount": 2
+}
+},
+{
+"isNot": {
+"loved": true
+}
+}
+],
+"sort": "dateadded",
+"order": "asc",
+"limit": 200
+}
+},
+{
+"category": "Decades",
+"rules": {
+"name": "Pre-1960 Vintage",
+"comment": "Music from before 1960 — the golden oldies",
+"all": [
+{
+"lt": {
+"year": 1960
+}
+},
+{
+"gt": {
+"year": 0
+}
+}
+],
+"sort": "year",
+"order": "asc",
+"limit": 200
+}
+},
+{
+"category": "Decades",
+"rules": {
+"name": "2020s Fresh",
+"comment": "Everything from 2020 onwards — the latest era",
+"all": [
+{
+"gt": {
+"year": 2019
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Decades",
+"rules": {
+"name": "Turn of the Century",
+"comment": "Music from 1998-2002 — straddling the millennium",
+"all": [
+{
+"inTheRange": {
+"year": [
+1998,
+2002
+]
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Eras",
+"rules": {
+"name": "British Invasion",
+"comment": "1963-1966 — when Britain conquered the airwaves",
+"all": [
+{
+"inTheRange": {
+"year": [
+1963,
+1966
+]
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Eras",
+"rules": {
+"name": "Summer of Love",
+"comment": "1967 — peace, love, and psychedelia",
+"all": [
+{
+"is": {
+"year": 1967
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Eras",
+"rules": {
+"name": "Punk '77",
+"comment": "1977 — the year punk broke",
+"all": [
+{
+"is": {
+"year": 1977
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Eras",
+"rules": {
+"name": "MTV Generation",
+"comment": "1981-1992 — I want my MTV",
+"all": [
+{
+"inTheRange": {
+"year": [
+1981,
+1992
+]
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Eras",
+"rules": {
+"name": "Grunge Era",
+"comment": "1991-1994 — flannel shirts and distortion pedals",
+"all": [
+{
+"inTheRange": {
+"year": [
+1991,
+1994
+]
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Eras",
+"rules": {
+"name": "Y2K Era",
+"comment": "1999-2003 — millennium madness and nu-metal",
+"all": [
+{
+"inTheRange": {
+"year": [
+1999,
+2003
+]
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Eras",
+"rules": {
+"name": "Disco Fever",
+"comment": "1975-1980 — mirror balls and platform shoes",
+"all": [
+{
+"inTheRange": {
+"year": [
+1975,
+1980
+]
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Eras",
+"rules": {
+"name": "New Wave",
+"comment": "1978-1985 — synths, sharp suits, and angular guitars",
+"all": [
+{
+"inTheRange": {
+"year": [
+1978,
+1985
+]
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Eras",
+"rules": {
+"name": "Golden Age Hip-Hop",
+"comment": "1986-1996 — the boom-bap golden era",
+"all": [
+{
+"inTheRange": {
+"year": [
+1986,
+1996
+]
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Eras",
+"rules": {
+"name": "Britpop",
+"comment": "1993-1997 — Blur vs Oasis and everything in between",
+"all": [
+{
+"inTheRange": {
+"year": [
+1993,
+1997
+]
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Duration",
+"rules": {
+"name": "Epic Odysseys",
+"comment": "Mammoth tracks over 10 minutes — bring snacks",
+"all": [
+{
+"gt": {
+"duration": 600
+}
+}
+],
+"sort": "duration",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Duration",
+"rules": {
+"name": "Marathon Tracks",
+"comment": "Ultra-long tracks over 15 minutes — the ultimate endurance test",
+"all": [
+{
+"gt": {
+"duration": 900
+}
+}
+],
+"sort": "duration",
+"order": "desc",
+"limit": 50
+}
+},
+{
+"category": "Duration",
+"rules": {
+"name": "The Sweet Spot",
+"comment": "Goldilocks tracks — between 3 and 5 minutes",
+"all": [
+{
+"inTheRange": {
+"duration": [
+180,
+300
+]
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Duration",
+"rules": {
+"name": "Micro Tracks",
+"comment": "Blink-and-you'll-miss-it — under 60 seconds",
+"all": [
+{
+"lt": {
+"duration": 60
+}
+},
+{
+"gt": {
+"duration": 0
+}
+}
+],
+"sort": "duration",
+"order": "asc",
+"limit": 100
+}
+},
+{
+"category": "Duration",
+"rules": {
+"name": "The Four-Twenty",
+"comment": "Tracks roughly 4 minutes 20 seconds long — nice",
+"all": [
+{
+"inTheRange": {
+"duration": [
+258,
+262
+]
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Duration",
+"rules": {
+"name": "Commute Friendly",
+"comment": "3-7 minute tracks — perfect for the daily commute",
+"all": [
+{
+"inTheRange": {
+"duration": [
+180,
+420
+]
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Tempo & Energy",
+"rules": {
+"name": "Comatose",
+"comment": "Sub-70 BPM — practically horizontal music",
+"all": [
+{
+"lt": {
+"bpm": 70
+}
+},
+{
+"gt": {
+"bpm": 0
+}
+}
+],
+"sort": "bpm",
+"order": "asc",
+"limit": 100
+}
+},
+{
+"category": "Tempo & Energy",
+"rules": {
+"name": "The Heartbeat Zone",
+"comment": "60-80 BPM — synced to your resting heart rate",
+"all": [
+{
+"inTheRange": {
+"bpm": [
+60,
+80
+]
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Tempo & Energy",
+"rules": {
+"name": "Walking Pace",
+"comment": "90-110 BPM — perfect for a stroll",
+"all": [
+{
+"inTheRange": {
+"bpm": [
+90,
+110
+]
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Tempo & Energy",
+"rules": {
+"name": "Jogging Mix",
+"comment": "120-140 BPM — keep that pace steady",
+"all": [
+{
+"inTheRange": {
+"bpm": [
+120,
+140
+]
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Tempo & Energy",
+"rules": {
+"name": "Sprint Mode",
+"comment": "160+ BPM — all-out sonic assault",
+"all": [
+{
+"gt": {
+"bpm": 160
+}
+}
+],
+"sort": "bpm",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Tempo & Energy",
+"rules": {
+"name": "Workout Fuel",
+"comment": "120-160 BPM, 3-5 minutes — gym-ready bangers",
+"all": [
+{
+"inTheRange": {
+"bpm": [
+120,
+160
+]
+}
+},
+{
+"inTheRange": {
+"duration": [
+180,
+300
+]
+}
+}
+],
+"sort": "bpm",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Stats & Data",
+"rules": {
+"name": "Heavy Rotation",
+"comment": "Played 20+ times — your most-spun records",
+"all": [
+{
+"gt": {
+"playcount": 19
+}
+}
+],
+"sort": "playcount",
+"order": "desc",
+"limit": 200
+}
+},
+{
+"category": "Stats & Data",
+"rules": {
+"name": "The Obsessions",
+"comment": "Played 50+ times — you might have a problem",
+"all": [
+{
+"gt": {
+"playcount": 49
+}
+}
+],
+"sort": "playcount",
+"order": "desc"
+}
+},
+{
+"category": "Stats & Data",
+"rules": {
+"name": "The Centurion Club",
+"comment": "Played 100+ times — welcome to the triple-digit club",
+"all": [
+{
+"gt": {
+"playcount": 99
+}
+}
+],
+"sort": "playcount",
+"order": "desc"
+}
+},
+{
+"category": "Stats & Data",
+"rules": {
+"name": "The Untouchables",
+"comment": "Perfect 5-star rated tracks — flawless victories",
+"all": [
+{
+"is": {
+"rating": 5
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Stats & Data",
+"rules": {
+"name": "The Indifferent",
+"comment": "Rated exactly 3 stars — aggressively mediocre or secretly brilliant?",
+"all": [
+{
+"is": {
+"rating": 3
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Stats & Data",
+"rules": {
+"name": "Underrated Gems",
+"comment": "Rated 4+ stars but played fewer than 5 times — criminally underplayed",
+"all": [
+{
+"gt": {
+"rating": 3
+}
+},
+{
+"lt": {
+"playcount": 5
+}
+}
+],
+"sort": "rating",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Stats & Data",
+"rules": {
+"name": "Rising Stars",
+"comment": "Added in the last 90 days and already played 3+ times — instant favourites",
+"all": [
+{
+"inTheLast": {
+"dateadded": 90
+}
+},
+{
+"gt": {
+"playcount": 2
+}
+}
+],
+"sort": "playcount",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Stats & Data",
+"rules": {
+"name": "Falling Stars",
+"comment": "Loved tracks you haven't played in over a year — falling out of favour",
+"all": [
+{
+"is": {
+"loved": true
+}
+},
+{
+"notInTheLast": {
+"lastplayed": 365
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Stats & Data",
+"rules": {
+"name": "The Loyalists",
+"comment": "Played recently AND loved — your ride-or-die tracks",
+"all": [
+{
+"inTheLast": {
+"lastplayed": 30
+}
+},
+{
+"is": {
+"loved": true
+}
+}
+],
+"sort": "lastplayed",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Stats & Data",
+"rules": {
+"name": "Statistical Anomalies",
+"comment": "Played 10+ times but rated 1 or 2 — why do you keep listening?",
+"all": [
+{
+"gt": {
+"playcount": 9
+}
+},
+{
+"lt": {
+"rating": 3
+}
+},
+{
+"gt": {
+"rating": 0
+}
+}
+],
+"sort": "playcount",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Stats & Data",
+"rules": {
+"name": "The One Percent",
+"comment": "Loved AND 5-star AND played 20+ times — the absolute elite",
+"all": [
+{
+"is": {
+"loved": true
+}
+},
+{
+"is": {
+"rating": 5
+}
+},
+{
+"gt": {
+"playcount": 19
+}
+}
+],
+"sort": "playcount",
+"order": "desc"
+}
+},
+{
+"category": "Track Position",
+"rules": {
+"name": "The B-Team",
+"comment": "Track 2 — the eternal runner-up, always the bridesmaid",
+"all": [
+{
+"is": {
+"tracknumber": 2
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Track Position",
+"rules": {
+"name": "The Middle Child",
+"comment": "Tracks 4-7 — the overlooked middle of the album",
+"all": [
+{
+"inTheRange": {
+"tracknumber": [
+4,
+7
+]
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Track Position",
+"rules": {
+"name": "The Lucky Seven",
+"comment": "Track 7 from every album — lucky number listening",
+"all": [
+{
+"is": {
+"tracknumber": 7
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Track Position",
+"rules": {
+"name": "Double Digits",
+"comment": "Track 10 and beyond — deep album territory",
+"all": [
+{
+"gt": {
+"tracknumber": 9
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Track Position",
+"rules": {
+"name": "Track 13",
+"comment": "The unlucky thirteenth track — cursed bangers only",
+"all": [
+{
+"is": {
+"tracknumber": 13
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Track Position",
+"rules": {
+"name": "Disc Two Deep Cuts",
+"comment": "Everything from disc 2 onwards — the stuff casual fans never reach",
+"all": [
+{
+"gt": {
+"discnumber": 1
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Track Position",
+"rules": {
+"name": "Hidden Tracks",
+"comment": "Extremely high track numbers and long duration — the secret Easter eggs",
+"all": [
+{
+"gt": {
+"tracknumber": 15
+}
+},
+{
+"gt": {
+"duration": 300
+}
+}
+],
+"sort": "tracknumber",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Track Position",
+"rules": {
+"name": "Singles Material",
+"comment": "Tracks 1-3, under 4 minutes — the obvious single choices",
+"all": [
+{
+"inTheRange": {
+"tracknumber": [
+1,
+3
+]
+}
+},
+{
+"lt": {
+"duration": 240
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Moods & Vibes",
+"rules": {
+"name": "Night Owls",
+"comment": "Long, slow, deep — music for 3 AM",
+"all": [
+{
+"gt": {
+"duration": 300
+}
+},
+{
+"lt": {
+"bpm": 90
+}
+},
+{
+"gt": {
+"bpm": 0
+}
+}
+],
+"sort": "bpm",
+"order": "asc",
+"limit": 100
+}
+},
+{
+"category": "Moods & Vibes",
+"rules": {
+"name": "Morning Coffee",
+"comment": "Moderate tempo, not too long — ease into the day",
+"all": [
+{
+"inTheRange": {
+"bpm": [
+85,
+120
+]
+}
+},
+{
+"lt": {
+"duration": 300
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Moods & Vibes",
+"rules": {
+"name": "Study Session",
+"comment": "Under 100 BPM and over 4 minutes — focus-friendly background music",
+"all": [
+{
+"lt": {
+"bpm": 100
+}
+},
+{
+"gt": {
+"bpm": 0
+}
+},
+{
+"gt": {
+"duration": 240
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Moods & Vibes",
+"rules": {
+"name": "Road Trip",
+"comment": "4-7 minute favourites — windows down, volume up",
+"all": [
+{
+"inTheRange": {
+"duration": [
+240,
+420
+]
+}
+},
+{
+"any": [
+{
+"is": {
+"loved": true
+}
+},
+{
+"gt": {
+"rating": 3
+}
+}
+]
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Moods & Vibes",
+"rules": {
+"name": "Dinner Party",
+"comment": "Mellow tempo, mid-length, well-rated — sophisticated background music",
+"all": [
+{
+"inTheRange": {
+"bpm": [
+70,
+110
+]
+}
+},
+{
+"inTheRange": {
+"duration": [
+180,
+360
+]
+}
+},
+{
+"gt": {
+"rating": 2
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Seasonal",
+"rules": {
+"name": "Summer Anthems",
+"comment": "Upbeat, high-energy, well-loved — soundtrack to endless summers",
+"all": [
+{
+"gt": {
+"bpm": 110
+}
+},
+{
+"any": [
+{
+"is": {
+"loved": true
+}
+},
+{
+"gt": {
+"rating": 3
+}
+}
+]
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Seasonal",
+"rules": {
+"name": "Winter Warmers",
+"comment": "Slow, long, and cozy — music for blankets and hot chocolate",
+"all": [
+{
+"lt": {
+"bpm": 100
+}
+},
+{
+"gt": {
+"bpm": 0
+}
+},
+{
+"gt": {
+"duration": 240
+}
+},
+{
+"any": [
+{
+"is": {
+"loved": true
+}
+},
+{
+"gt": {
+"rating": 3
+}
+}
+]
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Seasonal",
+"rules": {
+"name": "Rainy Day",
+"comment": "Melancholic tempo, mid-length — perfect for watching the rain",
+"all": [
+{
+"inTheRange": {
+"bpm": [
+70,
+100
+]
+}
+},
+{
+"inTheRange": {
+"duration": [
+180,
+360
+]
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Quality & Format",
+"rules": {
+"name": "Sonic Giants",
+"comment": "Files over 50 MB — your storage-devouring monsters",
+"all": [
+{
+"gt": {
+"size": 52428800
+}
+}
+],
+"sort": "size",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Quality & Format",
+"rules": {
+"name": "The Featherweights",
+"comment": "Files under 2 MB — tiny but mighty",
+"all": [
+{
+"lt": {
+"size": 2097152
+}
+},
+{
+"gt": {
+"size": 0
+}
+}
+],
+"sort": "size",
+"order": "asc",
+"limit": 100
+}
+},
+{
+"category": "Quality & Format",
+"rules": {
+"name": "MP3 Nostalgia",
+"comment": "Good old MP3 files — Napster would be proud",
+"all": [
+{
+"is": {
+"filetype": "mp3"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Quality & Format",
+"rules": {
+"name": "AAC Collection",
+"comment": "AAC/M4A files — the iTunes generation",
+"all": [
+{
+"is": {
+"filetype": "aac"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Quality & Format",
+"rules": {
+"name": "Mono Classics",
+"comment": "Single-channel audio — pre-stereo charm",
+"all": [
+{
+"is": {
+"channels": 1
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Quality & Format",
+"rules": {
+"name": "Surround Sound",
+"comment": "Multi-channel tracks — more than stereo",
+"all": [
+{
+"gt": {
+"channels": 2
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Quality & Format",
+"rules": {
+"name": "Lo-Fi Charm",
+"comment": "Low bitrate but high play count — proof that quality isn't everything",
+"all": [
+{
+"lt": {
+"bitrate": 192
+}
+},
+{
+"gt": {
+"playcount": 5
+}
+}
+],
+"sort": "playcount",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Quality & Format",
+"rules": {
+"name": "The Audiophile",
+"comment": "FLAC, 24-bit, and rated 4+ — golden ears only",
+"all": [
+{
+"is": {
+"filetype": "flac"
+}
+},
+{
+"gt": {
+"bitdepth": 16
+}
+},
+{
+"gt": {
+"rating": 3
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Library Housekeeping",
+"rules": {
+"name": "Missing Artwork",
+"comment": "Tracks without cover art — naked albums",
+"all": [
+{
+"is": {
+"hascoverart": false
+}
+}
+],
+"sort": "+artist,+album,+tracknumber"
+}
+},
+{
+"category": "Library Housekeeping",
+"rules": {
+"name": "Recently Modified",
+"comment": "Files modified in the last 30 days — recently re-tagged or updated",
+"all": [
+{
+"inTheLast": {
+"datemodified": 30
+}
+}
+],
+"sort": "datemodified",
+"order": "desc",
+"limit": 200
+}
+},
+{
+"category": "Library Housekeeping",
+"rules": {
+"name": "Explicit Only",
+"comment": "Tracks marked as explicit — parental advisory",
+"all": [
+{
+"is": {
+"explicitstatus": "explicit"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Library Housekeeping",
+"rules": {
+"name": "The Void",
+"comment": "Not rated, not loved, never played — do these tracks even exist?",
+"all": [
+{
+"is": {
+"rating": 0
+}
+},
+{
+"isNot": {
+"loved": true
+}
+},
+{
+"is": {
+"playcount": 0
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Library Housekeeping",
+"rules": {
+"name": "Digital Archaeology",
+"comment": "Files not modified in over 5 years — digital fossils",
+"all": [
+{
+"notInTheLast": {
+"datemodified": 1825
+}
+}
+],
+"sort": "datemodified",
+"order": "asc",
+"limit": 200
+}
+},
+{
+"category": "Albums & Collections",
+"rules": {
+"name": "Pure Albums Only",
+"comment": "No compilations — original album tracks only",
+"all": [
+{
+"isNot": {
+"compilation": true
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Albums & Collections",
+"rules": {
+"name": "Compilation Discovery",
+"comment": "Unplayed compilation tracks — hidden in the various artists pile",
+"all": [
+{
+"is": {
+"compilation": true
+}
+},
+{
+"is": {
+"playcount": 0
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Discovery",
+"rules": {
+"name": "Fresh Favorites",
+"comment": "Loved in the last 30 days — your latest sonic crushes",
+"all": [
+{
+"inTheLast": {
+"dateloved": 30
+}
+}
+],
+"sort": "dateloved",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Discovery",
+"rules": {
+"name": "The Slow Burn",
+"comment": "Added over 6 months ago, played for the first time recently — late discovery",
+"all": [
+{
+"notInTheLast": {
+"dateadded": 180
+}
+},
+{
+"inTheLast": {
+"lastplayed": 30
+}
+},
+{
+"lt": {
+"playcount": 3
+}
+}
+],
+"sort": "lastplayed",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Rediscovery",
+"rules": {
+"name": "Abandoned Ships",
+"comment": "Loved once but not played in 2+ years — what happened?",
+"all": [
+{
+"is": {
+"loved": true
+}
+},
+{
+"notInTheLast": {
+"lastplayed": 730
+}
+}
+],
+"sort": "lastplayed",
+"order": "asc",
+"limit": 100
+}
+},
+{
+"category": "Rediscovery",
+"rules": {
+"name": "Late Bloomers",
+"comment": "Added over a year ago, first plays in the last 3 months — finally getting attention",
+"all": [
+{
+"notInTheLast": {
+"dateadded": 365
+}
+},
+{
+"inTheLast": {
+"lastplayed": 90
+}
+},
+{
+"lt": {
+"playcount": 5
+}
+}
+],
+"sort": "lastplayed",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Weird & Wonderful",
+"rules": {
+"name": "Earworms",
+"comment": "Short tracks with high play counts — catchy hooks that won't leave your head",
+"all": [
+{
+"lt": {
+"duration": 210
+}
+},
+{
+"gt": {
+"playcount": 10
+}
+}
+],
+"sort": "playcount",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Weird & Wonderful",
+"rules": {
+"name": "Party Starters",
+"comment": "Fast, short, and frequently played — instant party igniters",
+"all": [
+{
+"gt": {
+"bpm": 120
+}
+},
+{
+"lt": {
+"duration": 240
+}
+},
+{
+"gt": {
+"playcount": 5
+}
+}
+],
+"sort": "bpm",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Weird & Wonderful",
+"rules": {
+"name": "Perfectionist's Pick",
+"comment": "Lossless, loved, and rated 5 — the pinnacle of your collection",
+"all": [
+{
+"is": {
+"filetype": "flac"
+}
+},
+{
+"is": {
+"loved": true
+}
+},
+{
+"is": {
+"rating": 5
+}
+}
+],
+"sort": "+albumartist,+album,+tracknumber"
+}
+},
+{
+"category": "Weird & Wonderful",
+"rules": {
+"name": "The Completionist",
+"comment": "Loved, rated 5, played 10+ times, with cover art — peak curation",
+"all": [
+{
+"is": {
+"loved": true
+}
+},
+{
+"is": {
+"rating": 5
+}
+},
+{
+"gt": {
+"playcount": 9
+}
+},
+{
+"is": {
+"hascoverart": true
+}
+}
+],
+"sort": "+albumartist,+album,+tracknumber"
+}
+},
+{
+"category": "Weird & Wonderful",
+"rules": {
+"name": "The Time Capsule",
+"comment": "Original release date before 1970 — prehistoric recordings in your library",
+"all": [
+{
+"before": {
+"originaldate": "1970-01-01"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Weird & Wonderful",
+"rules": {
+"name": "New Classics",
+"comment": "Released 2020+ and already rated 4+ — instant modern classics",
+"all": [
+{
+"gt": {
+"year": 2019
+}
+},
+{
+"gt": {
+"rating": 3
+}
+}
+],
+"sort": "rating",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Weird & Wonderful",
+"rules": {
+"name": "Vintage Lossless",
+"comment": "Pre-1970 music in FLAC — old soul, pristine quality",
+"all": [
+{
+"lt": {
+"year": 1970
+}
+},
+{
+"gt": {
+"year": 0
+}
+},
+{
+"is": {
+"filetype": "flac"
+}
+}
+],
+"sort": "year",
+"order": "asc",
+"limit": 200
+}
+},
+{
+"category": "Weird & Wonderful",
+"rules": {
+"name": "The Growers",
+"comment": "Played 10+ times but still not loved — they grew on you quietly",
+"all": [
+{
+"gt": {
+"playcount": 9
+}
+},
+{
+"isNot": {
+"loved": true
+}
+}
+],
+"sort": "playcount",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Weird & Wonderful",
+"rules": {
+"name": "The Soundtrack",
+"comment": "Your loved tracks, album-ordered — the movie of your life",
+"all": [
+{
+"is": {
+"loved": true
+}
+}
+],
+"sort": "+year,+albumartist,+album,+tracknumber"
+}
+},
+{
+"category": "Weird & Wonderful",
+"rules": {
+"name": "The Anti-Shuffle",
+"comment": "Your best tracks in strict chronological order — no randomness allowed",
+"all": [
+{
+"any": [
+{
+"is": {
+"loved": true
+}
+},
+{
+"gt": {
+"rating": 3
+}
+}
+]
+}
+],
+"sort": "+year,+album,+tracknumber"
+}
+},
+{
+"category": "Weird & Wonderful",
+"rules": {
+"name": "Zero to Hero",
+"comment": "Never played but recently added — fresh arrivals awaiting their debut",
+"all": [
+{
+"is": {
+"playcount": 0
+}
+},
+{
+"inTheLast": {
+"dateadded": 14
+}
+}
+],
+"sort": "dateadded",
+"order": "desc",
+"limit": 200
+}
+},
+{
+"category": "Weird & Wonderful",
+"rules": {
+"name": "The Shapeshifters",
+"comment": "Tracks from multi-disc albums — sprawling artistic statements",
+"all": [
+{
+"gt": {
+"discnumber": 1
+}
+}
+],
+"sort": "+albumartist,+album,+discnumber,+tracknumber"
+}
+},
+{
+"category": "Weird & Wonderful",
+"rules": {
+"name": "Format Roulette",
+"comment": "Non-FLAC, non-MP3 files — the weird and wonderful formats",
+"all": [
+{
+"isNot": {
+"filetype": "flac"
+}
+},
+{
+"isNot": {
+"filetype": "mp3"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Complex / Nested",
+"rules": {
+"name": "The Renaissance",
+"comment": "Not played in 6+ months but recently loved or rated — rediscovered and reborn",
+"all": [
+{
+"notInTheLast": {
+"lastplayed": 180
+}
+},
+{
+"any": [
+{
+"inTheLast": {
+"dateloved": 60
+}
+},
+{
+"gt": {
+"rating": 3
+}
+}
+]
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Complex / Nested",
+"rules": {
+"name": "Genre Hopper",
+"comment": "Loved tracks from compilations or multi-disc sets — eclectic by nature",
+"all": [
+{
+"is": {
+"loved": true
+}
+},
+{
+"any": [
+{
+"is": {
+"compilation": true
+}
+},
+{
+"gt": {
+"discnumber": 1
+}
+}
+]
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Complex / Nested",
+"rules": {
+"name": "The Paradox",
+"comment": "Low-rated tracks you've played a lot OR high-rated ones you've barely touched",
+"any": [
+{
+"all": [
+{
+"lt": {
+"rating": 3
+}
+},
+{
+"gt": {
+"rating": 0
+}
+},
+{
+"gt": {
+"playcount": 10
+}
+}
+]
+},
+{
+"all": [
+{
+"gt": {
+"rating": 3
+}
+},
+{
+"lt": {
+"playcount": 3
+}
+}
+]
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Complex / Nested",
+"rules": {
+"name": "The Upgrade List",
+"comment": "Loved tracks in lossy format — candidates for a lossless upgrade",
+"all": [
+{
+"is": {
+"loved": true
+}
+},
+{
+"any": [
+{
+"is": {
+"filetype": "mp3"
+}
+},
+{
+"is": {
+"filetype": "aac"
+}
+},
+{
+"is": {
+"filetype": "ogg"
+}
+}
+]
+}
+],
+"sort": "+albumartist,+album,+tracknumber"
+}
+},
+{
+"category": "Complex / Nested",
+"rules": {
+"name": "Peak Discovery",
+"comment": "Added in the last 90 days AND (already loved OR rated 4+) — love at first listen",
+"all": [
+{
+"inTheLast": {
+"dateadded": 90
+}
+},
+{
+"any": [
+{
+"is": {
+"loved": true
+}
+},
+{
+"gt": {
+"rating": 3
+}
+}
+]
+}
+],
+"sort": "dateadded",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Complex / Nested",
+"rules": {
+"name": "The Deep End",
+"comment": "Long tracks (7+ min), loved or highly rated, from deep in the album — sonic journeys",
+"all": [
+{
+"gt": {
+"duration": 420
+}
+},
+{
+"gt": {
+"tracknumber": 5
+}
+},
+{
+"any": [
+{
+"is": {
+"loved": true
+}
+},
+{
+"gt": {
+"rating": 3
+}
+}
+]
+}
+],
+"sort": "duration",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Complex / Nested",
+"rules": {
+"name": "The Full Circle",
+"comment": "Track 1 from albums where you've loved it AND played 5+ times — iconic opening moments",
+"all": [
+{
+"is": {
+"tracknumber": 1
+}
+},
+{
+"is": {
+"loved": true
+}
+},
+{
+"gt": {
+"playcount": 4
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Complex / Nested",
+"rules": {
+"name": "The Shelf Life",
+"comment": "Added 1-2 years ago, played 1-3 times, not loved — the forgotten middle ground",
+"all": [
+{
+"notInTheLast": {
+"dateadded": 365
+}
+},
+{
+"inTheLast": {
+"dateadded": 730
+}
+},
+{
+"inTheRange": {
+"playcount": [
+1,
+3
+]
+}
+},
+{
+"isNot": {
+"loved": true
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Genre",
+"rules": {
+"name": "Rock Essentials",
+"comment": "All your rock tracks — the backbone of any collection",
+"all": [
+{
+"contains": {
+"genre": "rock"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Genre",
+"rules": {
+"name": "Pop Hits",
+"comment": "Pure pop — catchy, polished, irresistible",
+"all": [
+{
+"contains": {
+"genre": "pop"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Genre",
+"rules": {
+"name": "Hip-Hop & Rap",
+"comment": "Beats, bars, and bass — every hip-hop track in your library",
+"any": [
+{
+"contains": {
+"genre": "hip-hop"
+}
+},
+{
+"contains": {
+"genre": "hip hop"
+}
+},
+{
+"contains": {
+"genre": "rap"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Genre",
+"rules": {
+"name": "Electronic & EDM",
+"comment": "Synths, beats, and drops — the electronic spectrum",
+"any": [
+{
+"contains": {
+"genre": "electronic"
+}
+},
+{
+"contains": {
+"genre": "edm"
+}
+},
+{
+"contains": {
+"genre": "techno"
+}
+},
+{
+"contains": {
+"genre": "house"
+}
+},
+{
+"contains": {
+"genre": "trance"
+}
+},
+{
+"contains": {
+"genre": "drum and bass"
+}
+},
+{
+"contains": {
+"genre": "dubstep"
+}
+},
+{
+"contains": {
+"genre": "electro"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Genre",
+"rules": {
+"name": "Jazz Collection",
+"comment": "Smooth, free, bebop, fusion — all that jazz",
+"all": [
+{
+"contains": {
+"genre": "jazz"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Genre",
+"rules": {
+"name": "Blues Sessions",
+"comment": "12 bars of feeling — every shade of blue",
+"all": [
+{
+"contains": {
+"genre": "blues"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Genre",
+"rules": {
+"name": "Metal Mayhem",
+"comment": "Heavy, heavier, heaviest — all metal subgenres welcome",
+"all": [
+{
+"contains": {
+"genre": "metal"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Genre",
+"rules": {
+"name": "Classical Corner",
+"comment": "Centuries of composed genius — from baroque to modern classical",
+"all": [
+{
+"contains": {
+"genre": "classical"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Genre",
+"rules": {
+"name": "Country Roads",
+"comment": "Twang, steel guitars, and storytelling — country & western",
+"any": [
+{
+"contains": {
+"genre": "country"
+}
+},
+{
+"contains": {
+"genre": "western"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Genre",
+"rules": {
+"name": "R&B & Soul",
+"comment": "Rhythm, blues, and soul — smooth grooves",
+"any": [
+{
+"contains": {
+"genre": "r&b"
+}
+},
+{
+"contains": {
+"genre": "soul"
+}
+},
+{
+"contains": {
+"genre": "rhythm and blues"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Genre",
+"rules": {
+"name": "Folk & Acoustic",
+"comment": "Stripped back, honest, raw — campfire music",
+"any": [
+{
+"contains": {
+"genre": "folk"
+}
+},
+{
+"contains": {
+"genre": "acoustic"
+}
+},
+{
+"contains": {
+"genre": "singer-songwriter"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Genre",
+"rules": {
+"name": "Punk Rock",
+"comment": "Three chords and the truth — fast, loud, attitude",
+"all": [
+{
+"contains": {
+"genre": "punk"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Genre",
+"rules": {
+"name": "Reggae & Dub",
+"comment": "Island rhythms and bass-heavy echoes",
+"any": [
+{
+"contains": {
+"genre": "reggae"
+}
+},
+{
+"contains": {
+"genre": "dub"
+}
+},
+{
+"contains": {
+"genre": "ska"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Genre",
+"rules": {
+"name": "Funk Machine",
+"comment": "Get up offa that thing — pure funk",
+"all": [
+{
+"contains": {
+"genre": "funk"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Genre",
+"rules": {
+"name": "Disco Nights",
+"comment": "Mirror balls and four-on-the-floor — disco never died",
+"all": [
+{
+"contains": {
+"genre": "disco"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Genre",
+"rules": {
+"name": "Indie & Alternative",
+"comment": "Left of the dial — indie and alt everything",
+"any": [
+{
+"contains": {
+"genre": "indie"
+}
+},
+{
+"contains": {
+"genre": "alternative"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Genre",
+"rules": {
+"name": "Ambient & Downtempo",
+"comment": "Sonic wallpaper — ambient textures and slow atmospheres",
+"any": [
+{
+"contains": {
+"genre": "ambient"
+}
+},
+{
+"contains": {
+"genre": "downtempo"
+}
+},
+{
+"contains": {
+"genre": "chillout"
+}
+},
+{
+"contains": {
+"genre": "new age"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Genre",
+"rules": {
+"name": "Latin Flavours",
+"comment": "Salsa, bossa nova, reggaeton, and more — ritmo latino",
+"any": [
+{
+"contains": {
+"genre": "latin"
+}
+},
+{
+"contains": {
+"genre": "salsa"
+}
+},
+{
+"contains": {
+"genre": "bossa nova"
+}
+},
+{
+"contains": {
+"genre": "reggaeton"
+}
+},
+{
+"contains": {
+"genre": "samba"
+}
+},
+{
+"contains": {
+"genre": "cumbia"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Genre",
+"rules": {
+"name": "Soundtrack & Score",
+"comment": "Film scores, game soundtracks, and musical theatre",
+"any": [
+{
+"contains": {
+"genre": "soundtrack"
+}
+},
+{
+"contains": {
+"genre": "score"
+}
+},
+{
+"contains": {
+"genre": "film"
+}
+},
+{
+"contains": {
+"genre": "game"
+}
+},
+{
+"contains": {
+"genre": "musical"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Genre",
+"rules": {
+"name": "World Music",
+"comment": "Global sounds — music from every corner of the planet",
+"any": [
+{
+"contains": {
+"genre": "world"
+}
+},
+{
+"contains": {
+"genre": "afrobeat"
+}
+},
+{
+"contains": {
+"genre": "celtic"
+}
+},
+{
+"contains": {
+"genre": "flamenco"
+}
+},
+{
+"contains": {
+"genre": "african"
+}
+},
+{
+"contains": {
+"genre": "arabic"
+}
+},
+{
+"contains": {
+"genre": "indian"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Genre",
+"rules": {
+"name": "Experimental & Avant-Garde",
+"comment": "The outer limits — music that defies categorisation",
+"any": [
+{
+"contains": {
+"genre": "experimental"
+}
+},
+{
+"contains": {
+"genre": "avant-garde"
+}
+},
+{
+"contains": {
+"genre": "noise"
+}
+},
+{
+"contains": {
+"genre": "industrial"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Genre",
+"rules": {
+"name": "Gospel & Spiritual",
+"comment": "Hallelujah — uplifting gospel and spiritual music",
+"any": [
+{
+"contains": {
+"genre": "gospel"
+}
+},
+{
+"contains": {
+"genre": "spiritual"
+}
+},
+{
+"contains": {
+"genre": "christian"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Genre Fusions",
+"rules": {
+"name": "Loved Rock",
+"comment": "Rock tracks you've loved — your personal rock hall of fame",
+"all": [
+{
+"contains": {
+"genre": "rock"
+}
+},
+{
+"is": {
+"loved": true
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Genre Fusions",
+"rules": {
+"name": "Jazz in FLAC",
+"comment": "Jazz the way it should be heard — lossless and warm",
+"all": [
+{
+"contains": {
+"genre": "jazz"
+}
+},
+{
+"is": {
+"filetype": "flac"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Genre Fusions",
+"rules": {
+"name": "Top Rated Electronic",
+"comment": "Your best electronic tracks — rated 4 or higher",
+"all": [
+{
+"any": [
+{
+"contains": {
+"genre": "electronic"
+}
+},
+{
+"contains": {
+"genre": "techno"
+}
+},
+{
+"contains": {
+"genre": "house"
+}
+}
+]
+},
+{
+"gt": {
+"rating": 3
+}
+}
+],
+"sort": "rating",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Genre Fusions",
+"rules": {
+"name": "Metal Marathons",
+"comment": "Metal tracks over 7 minutes — epic prog and doom journeys",
+"all": [
+{
+"contains": {
+"genre": "metal"
+}
+},
+{
+"gt": {
+"duration": 420
+}
+}
+],
+"sort": "duration",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Genre Fusions",
+"rules": {
+"name": "Mellow Classics",
+"comment": "Classical tracks under 100 BPM — serene and peaceful",
+"all": [
+{
+"contains": {
+"genre": "classical"
+}
+},
+{
+"lt": {
+"bpm": 100
+}
+},
+{
+"gt": {
+"bpm": 0
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Genre Fusions",
+"rules": {
+"name": "Unplayed Genres",
+"comment": "Never-played tracks from jazz, classical, or folk — explore your blind spots",
+"all": [
+{
+"any": [
+{
+"contains": {
+"genre": "jazz"
+}
+},
+{
+"contains": {
+"genre": "classical"
+}
+},
+{
+"contains": {
+"genre": "folk"
+}
+}
+]
+},
+{
+"is": {
+"playcount": 0
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Genre Fusions",
+"rules": {
+"name": "Hip-Hop Classics",
+"comment": "Pre-2000 hip-hop — golden age bars and beats",
+"all": [
+{
+"any": [
+{
+"contains": {
+"genre": "hip-hop"
+}
+},
+{
+"contains": {
+"genre": "hip hop"
+}
+},
+{
+"contains": {
+"genre": "rap"
+}
+}
+]
+},
+{
+"lt": {
+"year": 2000
+}
+},
+{
+"gt": {
+"year": 0
+}
+}
+],
+"sort": "year",
+"order": "asc",
+"limit": 200
+}
+},
+{
+"category": "Genre Fusions",
+"rules": {
+"name": "Pop Perfection",
+"comment": "Pop tracks rated 5 stars — verified bangers only",
+"all": [
+{
+"contains": {
+"genre": "pop"
+}
+},
+{
+"is": {
+"rating": 5
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Genre Fusions",
+"rules": {
+"name": "Punk Under 2 Minutes",
+"comment": "The punkest tracks — blisteringly short, maximum energy",
+"all": [
+{
+"contains": {
+"genre": "punk"
+}
+},
+{
+"lt": {
+"duration": 120
+}
+}
+],
+"sort": "duration",
+"order": "asc",
+"limit": 100
+}
+},
+{
+"category": "Genre Fusions",
+"rules": {
+"name": "Epic Soundtracks",
+"comment": "Soundtrack tracks over 5 mins — cinematic epics",
+"all": [
+{
+"any": [
+{
+"contains": {
+"genre": "soundtrack"
+}
+},
+{
+"contains": {
+"genre": "score"
+}
+}
+]
+},
+{
+"gt": {
+"duration": 300
+}
+}
+],
+"sort": "duration",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Mood",
+"rules": {
+"name": "Happy Vibes",
+"comment": "Tracks tagged with a happy mood — guaranteed smiles",
+"any": [
+{
+"contains": {
+"mood": "happy"
+}
+},
+{
+"contains": {
+"mood": "cheerful"
+}
+},
+{
+"contains": {
+"mood": "joyful"
+}
+},
+{
+"contains": {
+"mood": "upbeat"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Mood",
+"rules": {
+"name": "Sad Songs",
+"comment": "Permission to feel — melancholy, sad, somber tracks",
+"any": [
+{
+"contains": {
+"mood": "sad"
+}
+},
+{
+"contains": {
+"mood": "melancholy"
+}
+},
+{
+"contains": {
+"mood": "somber"
+}
+},
+{
+"contains": {
+"mood": "sorrowful"
+}
+},
+{
+"contains": {
+"mood": "lonely"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Mood",
+"rules": {
+"name": "Energetic",
+"comment": "High-energy mood tags — for when you need a boost",
+"any": [
+{
+"contains": {
+"mood": "energetic"
+}
+},
+{
+"contains": {
+"mood": "uplifting"
+}
+},
+{
+"contains": {
+"mood": "powerful"
+}
+},
+{
+"contains": {
+"mood": "exciting"
+}
+},
+{
+"contains": {
+"mood": "exhilarating"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Mood",
+"rules": {
+"name": "Relaxing",
+"comment": "Chill, calm, peaceful — music to decompress to",
+"any": [
+{
+"contains": {
+"mood": "relaxing"
+}
+},
+{
+"contains": {
+"mood": "calm"
+}
+},
+{
+"contains": {
+"mood": "peaceful"
+}
+},
+{
+"contains": {
+"mood": "soothing"
+}
+},
+{
+"contains": {
+"mood": "tranquil"
+}
+},
+{
+"contains": {
+"mood": "serene"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Mood",
+"rules": {
+"name": "Aggressive",
+"comment": "Raw, angry, intense — music with teeth",
+"any": [
+{
+"contains": {
+"mood": "aggressive"
+}
+},
+{
+"contains": {
+"mood": "angry"
+}
+},
+{
+"contains": {
+"mood": "intense"
+}
+},
+{
+"contains": {
+"mood": "fierce"
+}
+},
+{
+"contains": {
+"mood": "hostile"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Mood",
+"rules": {
+"name": "Romantic",
+"comment": "Love songs and tender feelings — set the mood",
+"any": [
+{
+"contains": {
+"mood": "romantic"
+}
+},
+{
+"contains": {
+"mood": "love"
+}
+},
+{
+"contains": {
+"mood": "tender"
+}
+},
+{
+"contains": {
+"mood": "passionate"
+}
+},
+{
+"contains": {
+"mood": "sensual"
+}
+},
+{
+"contains": {
+"mood": "intimate"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Mood",
+"rules": {
+"name": "Dark & Brooding",
+"comment": "Gothic, moody, ominous — for your darker moments",
+"any": [
+{
+"contains": {
+"mood": "dark"
+}
+},
+{
+"contains": {
+"mood": "brooding"
+}
+},
+{
+"contains": {
+"mood": "ominous"
+}
+},
+{
+"contains": {
+"mood": "gothic"
+}
+},
+{
+"contains": {
+"mood": "menacing"
+}
+},
+{
+"contains": {
+"mood": "eerie"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Mood",
+"rules": {
+"name": "Dreamy",
+"comment": "Ethereal, floating, otherworldly — music from another dimension",
+"any": [
+{
+"contains": {
+"mood": "dreamy"
+}
+},
+{
+"contains": {
+"mood": "ethereal"
+}
+},
+{
+"contains": {
+"mood": "atmospheric"
+}
+},
+{
+"contains": {
+"mood": "hypnotic"
+}
+},
+{
+"contains": {
+"mood": "mystical"
+}
+},
+{
+"contains": {
+"mood": "trippy"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Mood",
+"rules": {
+"name": "Nostalgic",
+"comment": "Wistful, bittersweet, sentimental — music that takes you back",
+"any": [
+{
+"contains": {
+"mood": "nostalgic"
+}
+},
+{
+"contains": {
+"mood": "bittersweet"
+}
+},
+{
+"contains": {
+"mood": "wistful"
+}
+},
+{
+"contains": {
+"mood": "sentimental"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Mood",
+"rules": {
+"name": "Epic & Cinematic",
+"comment": "Grand, triumphant, sweeping — your life needs a soundtrack",
+"any": [
+{
+"contains": {
+"mood": "epic"
+}
+},
+{
+"contains": {
+"mood": "cinematic"
+}
+},
+{
+"contains": {
+"mood": "triumphant"
+}
+},
+{
+"contains": {
+"mood": "heroic"
+}
+},
+{
+"contains": {
+"mood": "majestic"
+}
+},
+{
+"contains": {
+"mood": "grandiose"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Mood",
+"rules": {
+"name": "Groovy",
+"comment": "Funky, groovy, rhythmic — get your head nodding",
+"any": [
+{
+"contains": {
+"mood": "groovy"
+}
+},
+{
+"contains": {
+"mood": "funky"
+}
+},
+{
+"contains": {
+"mood": "rhythmic"
+}
+},
+{
+"contains": {
+"mood": "bouncy"
+}
+},
+{
+"contains": {
+"mood": "swagger"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Mood",
+"rules": {
+"name": "Rebellious",
+"comment": "Defiant, rebellious, anarchic — music that fights back",
+"any": [
+{
+"contains": {
+"mood": "rebellious"
+}
+},
+{
+"contains": {
+"mood": "defiant"
+}
+},
+{
+"contains": {
+"mood": "anarchic"
+}
+},
+{
+"contains": {
+"mood": "provocative"
+}
+},
+{
+"contains": {
+"mood": "confrontational"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Mood",
+"rules": {
+"name": "Spooky",
+"comment": "Creepy, haunting, sinister — perfect for Halloween or 3AM listening",
+"any": [
+{
+"contains": {
+"mood": "spooky"
+}
+},
+{
+"contains": {
+"mood": "creepy"
+}
+},
+{
+"contains": {
+"mood": "haunting"
+}
+},
+{
+"contains": {
+"mood": "sinister"
+}
+},
+{
+"contains": {
+"mood": "scary"
+}
+},
+{
+"contains": {
+"mood": "eerie"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Mood",
+"rules": {
+"name": "Uplifting",
+"comment": "Inspirational, hopeful, uplifting — music to lift your spirits",
+"any": [
+{
+"contains": {
+"mood": "uplifting"
+}
+},
+{
+"contains": {
+"mood": "inspirational"
+}
+},
+{
+"contains": {
+"mood": "hopeful"
+}
+},
+{
+"contains": {
+"mood": "optimistic"
+}
+},
+{
+"contains": {
+"mood": "encouraging"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Mood",
+"rules": {
+"name": "Sexy",
+"comment": "Sultry, seductive, steamy — after-dark listening",
+"any": [
+{
+"contains": {
+"mood": "sexy"
+}
+},
+{
+"contains": {
+"mood": "sultry"
+}
+},
+{
+"contains": {
+"mood": "seductive"
+}
+},
+{
+"contains": {
+"mood": "steamy"
+}
+},
+{
+"contains": {
+"mood": "sensual"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Mood",
+"rules": {
+"name": "Playful",
+"comment": "Quirky, whimsical, fun — music that doesn't take itself seriously",
+"any": [
+{
+"contains": {
+"mood": "playful"
+}
+},
+{
+"contains": {
+"mood": "quirky"
+}
+},
+{
+"contains": {
+"mood": "whimsical"
+}
+},
+{
+"contains": {
+"mood": "fun"
+}
+},
+{
+"contains": {
+"mood": "humorous"
+}
+},
+{
+"contains": {
+"mood": "silly"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Mood Fusions",
+"rules": {
+"name": "Happy & Loved",
+"comment": "Tracks tagged happy that you've also loved — double the joy",
+"all": [
+{
+"any": [
+{
+"contains": {
+"mood": "happy"
+}
+},
+{
+"contains": {
+"mood": "cheerful"
+}
+},
+{
+"contains": {
+"mood": "joyful"
+}
+}
+]
+},
+{
+"is": {
+"loved": true
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Mood Fusions",
+"rules": {
+"name": "Sad & Highly Rated",
+"comment": "Beautiful sadness — melancholy tracks you rated 4 or higher",
+"all": [
+{
+"any": [
+{
+"contains": {
+"mood": "sad"
+}
+},
+{
+"contains": {
+"mood": "melancholy"
+}
+},
+{
+"contains": {
+"mood": "somber"
+}
+}
+]
+},
+{
+"gt": {
+"rating": 3
+}
+}
+],
+"sort": "rating",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Mood Fusions",
+"rules": {
+"name": "Dark & Heavy",
+"comment": "Dark mood + metal genre — the heaviest, darkest corner of your library",
+"all": [
+{
+"any": [
+{
+"contains": {
+"mood": "dark"
+}
+},
+{
+"contains": {
+"mood": "ominous"
+}
+},
+{
+"contains": {
+"mood": "aggressive"
+}
+}
+]
+},
+{
+"contains": {
+"genre": "metal"
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Mood Fusions",
+"rules": {
+"name": "Chill Electronic",
+"comment": "Relaxing mood meets electronic genre — ambient beats and warm synths",
+"all": [
+{
+"any": [
+{
+"contains": {
+"mood": "relaxing"
+}
+},
+{
+"contains": {
+"mood": "calm"
+}
+},
+{
+"contains": {
+"mood": "peaceful"
+}
+},
+{
+"contains": {
+"mood": "dreamy"
+}
+}
+]
+},
+{
+"any": [
+{
+"contains": {
+"genre": "electronic"
+}
+},
+{
+"contains": {
+"genre": "ambient"
+}
+},
+{
+"contains": {
+"genre": "downtempo"
+}
+}
+]
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Mood Fusions",
+"rules": {
+"name": "Moody Discoveries",
+"comment": "Tracks with a mood tag but never played — what vibe are you missing?",
+"all": [
+{
+"isPresent": {
+"mood": true
+}
+},
+{
+"is": {
+"playcount": 0
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "ReplayGain & Loudness",
+"rules": {
+"name": "The Loudness War",
+"comment": "Tracks with very low ReplayGain — mastered LOUD, brickwalled, no mercy",
+"all": [
+{
+"lt": {
+"rgtrackgain": -12
+}
+}
+],
+"sort": "rgtrackgain",
+"order": "asc",
+"limit": 100
+}
+},
+{
+"category": "ReplayGain & Loudness",
+"rules": {
+"name": "Whisper Quiet",
+"comment": "Tracks with high ReplayGain — delicately mastered, natural dynamics",
+"all": [
+{
+"gt": {
+"rgtrackgain": 5
+}
+}
+],
+"sort": "rgtrackgain",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "ReplayGain & Loudness",
+"rules": {
+"name": "Dynamic Range Kings",
+"comment": "Low peak values with moderate gain — well-mastered with real dynamics",
+"all": [
+{
+"lt": {
+"rgtrackpeak": 0.9
+}
+},
+{
+"gt": {
+"rgtrackgain": -6
+}
+}
+],
+"sort": "rgtrackpeak",
+"order": "asc",
+"limit": 100
+}
+},
+{
+"category": "ReplayGain & Loudness",
+"rules": {
+"name": "Clipping Danger",
+"comment": "Tracks with peak at or near 1.0 — pushing the hard limits of digital audio",
+"all": [
+{
+"gt": {
+"rgtrackpeak": 0.99
+}
+}
+],
+"sort": "rgtrackpeak",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "ReplayGain & Loudness",
+"rules": {
+"name": "Hot Albums",
+"comment": "Albums mastered loud — low album ReplayGain means a hot master",
+"all": [
+{
+"lt": {
+"rgalbumgain": -10
+}
+}
+],
+"sort": "rgalbumgain",
+"order": "asc",
+"limit": 100
+}
+},
+{
+"category": "ReplayGain & Loudness",
+"rules": {
+"name": "Gentle Albums",
+"comment": "Albums with high positive gain — mastered with restraint and space",
+"all": [
+{
+"gt": {
+"rgalbumgain": 3
+}
+}
+],
+"sort": "rgalbumgain",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "ReplayGain & Loudness",
+"rules": {
+"name": "The Loud & Loved",
+"comment": "Brickwalled masters you love anyway — loudness war survivors",
+"all": [
+{
+"lt": {
+"rgtrackgain": -10
+}
+},
+{
+"is": {
+"loved": true
+}
+}
+],
+"sort": "rgtrackgain",
+"order": "asc",
+"limit": 100
+}
+},
+{
+"category": "ReplayGain & Loudness",
+"rules": {
+"name": "Audiophile Masters",
+"comment": "FLAC + low peak + moderate gain + high rating — mastering perfection",
+"all": [
+{
+"is": {
+"filetype": "flac"
+}
+},
+{
+"lt": {
+"rgtrackpeak": 0.95
+}
+},
+{
+"gt": {
+"rgtrackgain": -8
+}
+},
+{
+"gt": {
+"rating": 3
+}
+}
+],
+"sort": "rating",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "ReplayGain & Loudness",
+"rules": {
+"name": "Loudness Outliers",
+"comment": "Tracks with extreme gain values (> +10 or < -15) — the volume oddballs",
+"any": [
+{
+"gt": {
+"rgtrackgain": 10
+}
+},
+{
+"lt": {
+"rgtrackgain": -15
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "ReplayGain & Loudness",
+"rules": {
+"name": "Headroom Heroes",
+"comment": "Tracks with peak well below 1.0 — plenty of headroom, no distortion",
+"all": [
+{
+"lt": {
+"rgtrackpeak": 0.8
+}
+},
+{
+"gt": {
+"rgtrackpeak": 0
+}
+}
+],
+"sort": "rgtrackpeak",
+"order": "asc",
+"limit": 100
+}
+},
+{
+"category": "ReplayGain & Loudness",
+"rules": {
+"name": "Volume Crankers",
+"comment": "Very quiet tracks needing +8 dB or more gain — turn it up!",
+"all": [
+{
+"gt": {
+"rgtrackgain": 8
+}
+}
+],
+"sort": "rgtrackgain",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "ReplayGain & Loudness",
+"rules": {
+"name": "Album vs Track Mismatch",
+"comment": "Tracks where album gain is much different from track gain — the loud/quiet song on the album",
+"all": [
+{
+"lt": {
+"rgalbumgain": -5
+}
+},
+{
+"gt": {
+"rgtrackgain": 0
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Musical Keys",
+"rules": {
+"name": "Key of C Major",
+"comment": "The people's key — bright, simple, triumphant",
+"any": [
+{
+"is": {
+"key": "Cmaj"
+}
+},
+{
+"is": {
+"key": "C"
+}
+},
+{
+"is": {
+"key": "C major"
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Musical Keys",
+"rules": {
+"name": "Key of A Minor",
+"comment": "The relative minor of C — moody and introspective",
+"any": [
+{
+"is": {
+"key": "Amin"
+}
+},
+{
+"is": {
+"key": "Am"
+}
+},
+{
+"is": {
+"key": "A minor"
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Musical Keys",
+"rules": {
+"name": "Key of D Major",
+"comment": "The key of glory — Beethoven's favourite for joy",
+"any": [
+{
+"is": {
+"key": "Dmaj"
+}
+},
+{
+"is": {
+"key": "D"
+}
+},
+{
+"is": {
+"key": "D major"
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Musical Keys",
+"rules": {
+"name": "Key of E Minor",
+"comment": "The guitar key — rock and metal's natural home",
+"any": [
+{
+"is": {
+"key": "Emin"
+}
+},
+{
+"is": {
+"key": "Em"
+}
+},
+{
+"is": {
+"key": "E minor"
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Musical Keys",
+"rules": {
+"name": "Key of G Major",
+"comment": "Pastoral and warm — folk and country's sweet spot",
+"any": [
+{
+"is": {
+"key": "Gmaj"
+}
+},
+{
+"is": {
+"key": "G"
+}
+},
+{
+"is": {
+"key": "G major"
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Musical Keys",
+"rules": {
+"name": "Key of B-flat Major",
+"comment": "The key of jazz and brass — warm and sophisticated",
+"any": [
+{
+"is": {
+"key": "Bbmaj"
+}
+},
+{
+"is": {
+"key": "Bb"
+}
+},
+{
+"is": {
+"key": "Bb major"
+}
+},
+{
+"is": {
+"key": "B-flat major"
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Musical Keys",
+"rules": {
+"name": "Minor Keys Only",
+"comment": "Every track in a minor key — melancholy, tension, and drama",
+"any": [
+{
+"contains": {
+"key": "min"
+}
+},
+{
+"contains": {
+"key": "minor"
+}
+},
+{
+"endsWith": {
+"key": "m"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Musical Keys",
+"rules": {
+"name": "Major Keys Only",
+"comment": "Every track in a major key — bright, happy, resolved",
+"any": [
+{
+"contains": {
+"key": "maj"
+}
+},
+{
+"contains": {
+"key": "major"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Musical Keys",
+"rules": {
+"name": "Sharp Keys",
+"comment": "Keys with sharps — bright and cutting",
+"any": [
+{
+"contains": {
+"key": "F#"
+}
+},
+{
+"contains": {
+"key": "C#"
+}
+},
+{
+"contains": {
+"key": "G#"
+}
+},
+{
+"contains": {
+"key": "D#"
+}
+},
+{
+"contains": {
+"key": "A#"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Musical Keys",
+"rules": {
+"name": "Flat Keys",
+"comment": "Keys with flats — dark, warm, and mellow",
+"any": [
+{
+"contains": {
+"key": "Bb"
+}
+},
+{
+"contains": {
+"key": "Eb"
+}
+},
+{
+"contains": {
+"key": "Ab"
+}
+},
+{
+"contains": {
+"key": "Db"
+}
+},
+{
+"contains": {
+"key": "Gb"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Musical Keys",
+"rules": {
+"name": "DJ Mix Ready",
+"comment": "Tracks with both key and BPM data — ready for harmonic mixing",
+"all": [
+{
+"isPresent": {
+"key": true
+}
+},
+{
+"gt": {
+"bpm": 0
+}
+}
+],
+"sort": "+key,+bpm"
+}
+},
+{
+"category": "Language & International",
+"rules": {
+"name": "English Language",
+"comment": "Tracks tagged as English — lingua franca of pop",
+"any": [
+{
+"is": {
+"language": "eng"
+}
+},
+{
+"is": {
+"language": "en"
+}
+},
+{
+"is": {
+"language": "English"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Language & International",
+"rules": {
+"name": "French Chansons",
+"comment": "Music in French — la vie en rose",
+"any": [
+{
+"is": {
+"language": "fra"
+}
+},
+{
+"is": {
+"language": "fre"
+}
+},
+{
+"is": {
+"language": "fr"
+}
+},
+{
+"is": {
+"language": "French"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Language & International",
+"rules": {
+"name": "German Musik",
+"comment": "Tracks in German — Kraftwerk to classical lieder",
+"any": [
+{
+"is": {
+"language": "deu"
+}
+},
+{
+"is": {
+"language": "ger"
+}
+},
+{
+"is": {
+"language": "de"
+}
+},
+{
+"is": {
+"language": "German"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Language & International",
+"rules": {
+"name": "Spanish Musica",
+"comment": "Music in Spanish — from flamenco to reggaeton",
+"any": [
+{
+"is": {
+"language": "spa"
+}
+},
+{
+"is": {
+"language": "es"
+}
+},
+{
+"is": {
+"language": "Spanish"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Language & International",
+"rules": {
+"name": "Italian Melodia",
+"comment": "Tracks in Italian — opera, pop, and canzone",
+"any": [
+{
+"is": {
+"language": "ita"
+}
+},
+{
+"is": {
+"language": "it"
+}
+},
+{
+"is": {
+"language": "Italian"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Language & International",
+"rules": {
+"name": "Japanese Ongaku",
+"comment": "Music in Japanese — J-pop, J-rock, enka, and more",
+"any": [
+{
+"is": {
+"language": "jpn"
+}
+},
+{
+"is": {
+"language": "ja"
+}
+},
+{
+"is": {
+"language": "Japanese"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Language & International",
+"rules": {
+"name": "Korean Eumak",
+"comment": "Tracks in Korean — K-pop and beyond",
+"any": [
+{
+"is": {
+"language": "kor"
+}
+},
+{
+"is": {
+"language": "ko"
+}
+},
+{
+"is": {
+"language": "Korean"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Language & International",
+"rules": {
+"name": "Portuguese Musica",
+"comment": "Music in Portuguese — bossa nova, fado, MPB, and sertanejo",
+"any": [
+{
+"is": {
+"language": "por"
+}
+},
+{
+"is": {
+"language": "pt"
+}
+},
+{
+"is": {
+"language": "Portuguese"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Language & International",
+"rules": {
+"name": "Non-English Favourites",
+"comment": "Loved tracks not in English — your polyglot picks",
+"all": [
+{
+"isNot": {
+"language": "eng"
+}
+},
+{
+"isNot": {
+"language": "en"
+}
+},
+{
+"isNot": {
+"language": "English"
+}
+},
+{
+"isPresent": {
+"language": true
+}
+},
+{
+"is": {
+"loved": true
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Language & International",
+"rules": {
+"name": "Multilingual Library",
+"comment": "All tracks with a language tag — discover what languages live in your library",
+"all": [
+{
+"isPresent": {
+"language": true
+}
+}
+],
+"sort": "+language,+artist,+album,+tracknumber"
+}
+},
+{
+"category": "Lyrics",
+"rules": {
+"name": "Has Lyrics",
+"comment": "Tracks with embedded lyrics — singalong ready",
+"all": [
+{
+"isPresent": {
+"lyrics": true
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Lyrics",
+"rules": {
+"name": "Lyrics Karaoke Night",
+"comment": "Loved tracks with lyrics — your personal karaoke setlist",
+"all": [
+{
+"isPresent": {
+"lyrics": true
+}
+},
+{
+"is": {
+"loved": true
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Lyrics",
+"rules": {
+"name": "Lyrical Love Songs",
+"comment": "Tracks with 'love' in the lyrics — the universal theme",
+"all": [
+{
+"contains": {
+"lyrics": "love"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Lyrics",
+"rules": {
+"name": "Lyrical Night Tracks",
+"comment": "Songs mentioning 'night' in the lyrics — after-dark anthems",
+"all": [
+{
+"contains": {
+"lyrics": "night"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Lyrics",
+"rules": {
+"name": "Lyrical Rain Songs",
+"comment": "Songs with 'rain' in the lyrics — tear-stained and atmospheric",
+"all": [
+{
+"contains": {
+"lyrics": "rain"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Lyrics",
+"rules": {
+"name": "Lyrical Fire",
+"comment": "Songs mentioning 'fire' in the lyrics — burning intensity",
+"all": [
+{
+"contains": {
+"lyrics": "fire"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Lyrics",
+"rules": {
+"name": "Lyrical Dream",
+"comment": "Songs with 'dream' in the lyrics — subconscious songwriting",
+"all": [
+{
+"contains": {
+"lyrics": "dream"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Lyrics",
+"rules": {
+"name": "Lyrical Heart Songs",
+"comment": "Songs mentioning 'heart' in the lyrics — pure emotion",
+"all": [
+{
+"contains": {
+"lyrics": "heart"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Lyrics",
+"rules": {
+"name": "Missing Lyrics",
+"comment": "Loved tracks without embedded lyrics — candidates for lyric tagging",
+"all": [
+{
+"is": {
+"loved": true
+}
+},
+{
+"isMissing": {
+"lyrics": true
+}
+}
+],
+"sort": "+artist,+album,+tracknumber"
+}
+},
+{
+"category": "Classical & Composed",
+"rules": {
+"name": "Composed Works",
+"comment": "Tracks with a composer tag — composed, not just performed",
+"all": [
+{
+"isPresent": {
+"composer": true
+}
+}
+],
+"sort": "+composer,+album,+tracknumber"
+}
+},
+{
+"category": "Classical & Composed",
+"rules": {
+"name": "Multi-Movement Works",
+"comment": "Tracks with movement data — symphonies, sonatas, suites",
+"all": [
+{
+"isPresent": {
+"movementname": true
+}
+}
+],
+"sort": "+work,+movement"
+}
+},
+{
+"category": "Classical & Composed",
+"rules": {
+"name": "Conducted Performances",
+"comment": "Tracks with a named conductor — orchestral and choral works",
+"all": [
+{
+"isPresent": {
+"conductor": true
+}
+}
+],
+"sort": "+conductor,+album,+tracknumber"
+}
+},
+{
+"category": "Classical & Composed",
+"rules": {
+"name": "Arranged Pieces",
+"comment": "Tracks with an arranger — reinterpreted and rearranged",
+"all": [
+{
+"isPresent": {
+"arranger": true
+}
+}
+],
+"sort": "+arranger,+album,+tracknumber"
+}
+},
+{
+"category": "Classical & Composed",
+"rules": {
+"name": "Long Classical",
+"comment": "Classical tracks over 10 minutes — symphonic movements and extended pieces",
+"all": [
+{
+"contains": {
+"genre": "classical"
+}
+},
+{
+"gt": {
+"duration": 600
+}
+}
+],
+"sort": "duration",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Classical & Composed",
+"rules": {
+"name": "Favourite Composers",
+"comment": "Composed tracks you've loved — your personal classical canon",
+"all": [
+{
+"isPresent": {
+"composer": true
+}
+},
+{
+"is": {
+"loved": true
+}
+}
+],
+"sort": "+composer,+album,+tracknumber"
+}
+},
+{
+"category": "Production & Credits",
+"rules": {
+"name": "Producer Spotlight",
+"comment": "Tracks with a named producer — the invisible architects of sound",
+"all": [
+{
+"isPresent": {
+"producer": true
+}
+}
+],
+"sort": "+producer,+album,+tracknumber"
+}
+},
+{
+"category": "Production & Credits",
+"rules": {
+"name": "Remixed",
+"comment": "Tracks with a remixer credit — twisted, flipped, and reinvented",
+"all": [
+{
+"isPresent": {
+"remixer": true
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Production & Credits",
+"rules": {
+"name": "Engineered Sound",
+"comment": "Tracks with an engineer credit — the unsung heroes of recording",
+"all": [
+{
+"isPresent": {
+"engineer": true
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Production & Credits",
+"rules": {
+"name": "DJ Mixed",
+"comment": "Tracks with a DJ mixer credit — club-tested and approved",
+"all": [
+{
+"isPresent": {
+"djmixer": true
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Production & Credits",
+"rules": {
+"name": "Performed By",
+"comment": "Tracks with a performer credit — featured performances and guests",
+"all": [
+{
+"isPresent": {
+"performer": true
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Production & Credits",
+"rules": {
+"name": "Loved Remixes",
+"comment": "Remixed tracks you've loved — proof that the remix can beat the original",
+"all": [
+{
+"isPresent": {
+"remixer": true
+}
+},
+{
+"is": {
+"loved": true
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Labels & Releases",
+"rules": {
+"name": "Label Browser",
+"comment": "Tracks with a record label tag — browse your library by label",
+"all": [
+{
+"isPresent": {
+"recordlabel": true
+}
+}
+],
+"sort": "+recordlabel,+album,+tracknumber"
+}
+},
+{
+"category": "Labels & Releases",
+"rules": {
+"name": "Official Releases",
+"comment": "Tracks marked as official release status — the real deal",
+"all": [
+{
+"is": {
+"releasestatus": "official"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Labels & Releases",
+"rules": {
+"name": "Bootleg Corner",
+"comment": "Bootleg release status — raw, unofficial, underground",
+"all": [
+{
+"is": {
+"releasestatus": "bootleg"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Labels & Releases",
+"rules": {
+"name": "Promotional",
+"comment": "Promotional releases — advance copies and promos",
+"all": [
+{
+"is": {
+"releasestatus": "promotional"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Labels & Releases",
+"rules": {
+"name": "Singles Only",
+"comment": "Release type: single — the A-sides and lead tracks",
+"all": [
+{
+"is": {
+"releasetype": "single"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Labels & Releases",
+"rules": {
+"name": "EPs Only",
+"comment": "Release type: EP — more than a single, less than an album",
+"all": [
+{
+"is": {
+"releasetype": "ep"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Labels & Releases",
+"rules": {
+"name": "Live Albums",
+"comment": "Release type: live — captured in the moment",
+"any": [
+{
+"is": {
+"releasetype": "live"
+}
+},
+{
+"contains": {
+"releasetype": "live"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Labels & Releases",
+"rules": {
+"name": "Made in USA",
+"comment": "Released in the United States",
+"any": [
+{
+"is": {
+"releasecountry": "US"
+}
+},
+{
+"is": {
+"releasecountry": "USA"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Labels & Releases",
+"rules": {
+"name": "Made in UK",
+"comment": "Released in the United Kingdom — birthplace of countless genres",
+"any": [
+{
+"is": {
+"releasecountry": "GB"
+}
+},
+{
+"is": {
+"releasecountry": "UK"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Labels & Releases",
+"rules": {
+"name": "Made in Japan",
+"comment": "Released in Japan — the home of bonus tracks",
+"any": [
+{
+"is": {
+"releasecountry": "JP"
+}
+},
+{
+"is": {
+"releasecountry": "JPN"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Labels & Releases",
+"rules": {
+"name": "Made in Germany",
+"comment": "Released in Germany — precision engineering and electronic pioneers",
+"any": [
+{
+"is": {
+"releasecountry": "DE"
+}
+},
+{
+"is": {
+"releasecountry": "DEU"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Album Structure",
+"rules": {
+"name": "Short EPs",
+"comment": "Albums with 6 or fewer tracks — EPs and mini-albums",
+"sort": "random",
+"limit": 200,
+"all": [
+{
+"lt": {
+"albumsongcount": 7
+}
+}
+]
+}
+},
+{
+"category": "Album Structure",
+"rules": {
+"name": "Standard Albums",
+"comment": "Albums with 8-14 tracks — the classic LP format",
+"sort": "random",
+"limit": 200,
+"all": [
+{
+"inTheRange": {
+"albumsongcount": [
+8,
+14
+]
+}
+}
+]
+}
+},
+{
+"category": "Album Structure",
+"rules": {
+"name": "Mammoth Albums",
+"comment": "Albums with 20+ tracks — sprawling epics and deluxe editions",
+"sort": "random",
+"limit": 200,
+"all": [
+{
+"gt": {
+"albumsongcount": 19
+}
+}
+]
+}
+},
+{
+"category": "Album Structure",
+"rules": {
+"name": "Box Sets",
+"comment": "Tracks from disc 3 onwards — box sets and big multi-disc editions",
+"sort": "+albumartist,+album,+discnumber,+tracknumber",
+"all": [
+{
+"gt": {
+"discnumber": 2
+}
+}
+]
+}
+},
+{
+"category": "Album Structure",
+"rules": {
+"name": "Double Albums",
+"comment": "2-disc releases — double albums and expanded editions",
+"sort": "+albumartist,+album,+discnumber,+tracknumber",
+"all": [
+{
+"is": {
+"disctotal": "2"
+}
+}
+]
+}
+},
+{
+"category": "Dates & History",
+"rules": {
+"name": "Reissued Classics",
+"comment": "Tracks where original date is before 1990 — vintage recordings, modern releases",
+"all": [
+{
+"before": {
+"originaldate": "1990-01-01"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Dates & History",
+"rules": {
+"name": "Recorded Before Released",
+"comment": "Tracks with recording date data — vault recordings and studio session dates",
+"sort": "random",
+"limit": 200,
+"all": [
+{
+"after": {
+"date": "0001-01-01"
+}
+}
+]
+}
+},
+{
+"category": "Dates & History",
+"rules": {
+"name": "Brand New Releases",
+"comment": "Release date in the last 90 days — freshly pressed",
+"all": [
+{
+"inTheLast": {
+"releasedate": 90
+}
+}
+],
+"sort": "releasedate",
+"order": "desc",
+"limit": 200
+}
+},
+{
+"category": "Dates & History",
+"rules": {
+"name": "Loved This Week",
+"comment": "Tracks loved in the last 7 days — this week's sonic crushes",
+"all": [
+{
+"inTheLast": {
+"dateloved": 7
+}
+}
+],
+"sort": "dateloved",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Dates & History",
+"rules": {
+"name": "Loved This Month",
+"comment": "Tracks loved in the last 30 days — this month's highlights",
+"all": [
+{
+"inTheLast": {
+"dateloved": 30
+}
+}
+],
+"sort": "dateloved",
+"order": "desc",
+"limit": 100
+}
+},
+{
+"category": "Dates & History",
+"rules": {
+"name": "Yesterday's Jams",
+"comment": "Played in the last 24 hours — what you were vibing to yesterday",
+"all": [
+{
+"inTheLast": {
+"lastplayed": 1
+}
+}
+],
+"sort": "lastplayed",
+"order": "desc",
+"limit": 50
+}
+},
+{
+"category": "Dates & History",
+"rules": {
+"name": "This Year's Harvest",
+"comment": "Added to library this year — your annual haul",
+"all": [
+{
+"inTheLast": {
+"dateadded": 365
+}
+}
+],
+"sort": "dateadded",
+"order": "desc",
+"limit": 500
+}
+},
+{
+"category": "Comments & Tags",
+"rules": {
+"name": "Has Comments",
+"comment": "Tracks with something in the comment tag — little notes from the tagger",
+"all": [
+{
+"isPresent": {
+"comment": true
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Comments & Tags",
+"rules": {
+"name": "Subtitled Tracks",
+"comment": "Tracks with a subtitle — alternate versions, duets, and variations",
+"all": [
+{
+"isPresent": {
+"subtitle": true
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Comments & Tags",
+"rules": {
+"name": "Grouped Tracks",
+"comment": "Tracks with a grouping tag — custom categories beyond genre",
+"all": [
+{
+"isPresent": {
+"grouping": true
+}
+}
+],
+"sort": "+grouping,+artist,+album,+tracknumber"
+}
+},
+{
+"category": "Comments & Tags",
+"rules": {
+"name": "Album With Commentary",
+"comment": "Albums with a comment in the album tag — liner notes in digital form",
+"all": [
+{
+"isPresent": {
+"albumcomment": true
+}
+}
+],
+"sort": "+album,+tracknumber"
+}
+},
+{
+"category": "Comments & Tags",
+"rules": {
+"name": "Disc Subtitled",
+"comment": "Tracks with disc subtitles — named discs in multi-disc releases",
+"all": [
+{
+"isPresent": {
+"discsubtitle": true
+}
+}
+],
+"sort": "+album,+discnumber,+tracknumber"
+}
+},
+{
+"category": "Metadata Completeness",
+"rules": {
+"name": "Perfectly Tagged",
+"comment": "Tracks with MusicBrainz ID, cover art, genre, and year — textbook metadata",
+"all": [
+{
+"isPresent": {
+"mbz_recording_id": true
+}
+},
+{
+"is": {
+"hascoverart": true
+}
+},
+{
+"isPresent": {
+"genre": true
+}
+},
+{
+"gt": {
+"year": 0
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Metadata Completeness",
+"rules": {
+"name": "MusicBrainz Tagged",
+"comment": "Tracks with a MusicBrainz recording ID — database-verified metadata",
+"all": [
+{
+"isPresent": {
+"mbz_recording_id": true
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Metadata Completeness",
+"rules": {
+"name": "No MusicBrainz ID",
+"comment": "Tracks missing a MusicBrainz ID — candidates for Picard tagging",
+"all": [
+{
+"isMissing": {
+"mbz_recording_id": true
+}
+}
+],
+"sort": "+artist,+album,+tracknumber"
+}
+},
+{
+"category": "Metadata Completeness",
+"rules": {
+"name": "Missing Genre",
+"comment": "Tracks with no genre tag — the uncategorised wilderness",
+"all": [
+{
+"isMissing": {
+"genre": true
+}
+}
+],
+"sort": "+artist,+album,+tracknumber"
+}
+},
+{
+"category": "Metadata Completeness",
+"rules": {
+"name": "Missing Year",
+"comment": "Tracks with year set to 0 or missing — when were these released?",
+"all": [
+{
+"is": {
+"year": 0
+}
+}
+],
+"sort": "+artist,+album,+tracknumber"
+}
+},
+{
+"category": "Metadata Completeness",
+"rules": {
+"name": "Has ISRC",
+"comment": "Tracks with an ISRC code — internationally standardised recordings",
+"all": [
+{
+"isPresent": {
+"isrc": true
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Metadata Completeness",
+"rules": {
+"name": "Has Barcode",
+"comment": "Releases with a barcode — commercially released and catalogued",
+"all": [
+{
+"isPresent": {
+"barcode": true
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Metadata Completeness",
+"rules": {
+"name": "Catalog Numbered",
+"comment": "Releases with a catalog number — label-indexed and official",
+"all": [
+{
+"isPresent": {
+"catalognumber": true
+}
+}
+],
+"sort": "+recordlabel,+catalognumber,+tracknumber"
+}
+},
+{
+"category": "Metadata Completeness",
+"rules": {
+"name": "Well-Tagged Loved",
+"comment": "Loved tracks with genre, year, cover art, and MB ID — your curated jewels",
+"all": [
+{
+"is": {
+"loved": true
+}
+},
+{
+"isPresent": {
+"genre": true
+}
+},
+{
+"gt": {
+"year": 0
+}
+},
+{
+"is": {
+"hascoverart": true
+}
+},
+{
+"isPresent": {
+"mbz_recording_id": true
+}
+}
+],
+"sort": "+artist,+album,+tracknumber"
+}
+},
+{
+"category": "Media & Encoding",
+"rules": {
+"name": "CD Rips",
+"comment": "Media type: CD — ripped from compact disc",
+"all": [
+{
+"is": {
+"media": "CD"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Media & Encoding",
+"rules": {
+"name": "Vinyl Rips",
+"comment": "Media type: Vinyl — digitised from the grooves",
+"any": [
+{
+"is": {
+"media": "Vinyl"
+}
+},
+{
+"is": {
+"media": "vinyl"
+}
+},
+{
+"is": {
+"media": "12\" Vinyl"
+}
+},
+{
+"is": {
+"media": "7\" Vinyl"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Media & Encoding",
+"rules": {
+"name": "Digital Media",
+"comment": "Media type: Digital Media — born digital, no physical source",
+"any": [
+{
+"is": {
+"media": "Digital Media"
+}
+},
+{
+"is": {
+"media": "digital"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Media & Encoding",
+"rules": {
+"name": "Cassette Captures",
+"comment": "Media type: Cassette — tape hiss and warm analogue charm",
+"any": [
+{
+"is": {
+"media": "Cassette"
+}
+},
+{
+"is": {
+"media": "cassette"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Media & Encoding",
+"rules": {
+"name": "Encoded By You",
+"comment": "Tracks with an encoded-by tag — personally ripped or converted",
+"all": [
+{
+"isPresent": {
+"encodedby": true
+}
+}
+],
+"sort": "+encodedby,+album,+tracknumber"
+}
+},
+{
+"category": "Media & Encoding",
+"rules": {
+"name": "Encoder Settings Log",
+"comment": "Tracks with encoder settings recorded — the forensic audit trail",
+"all": [
+{
+"isPresent": {
+"encodersettings": true
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Copyright & Licensing",
+"rules": {
+"name": "Copyrighted Works",
+"comment": "Tracks with copyright info — properly attributed",
+"all": [
+{
+"isPresent": {
+"copyright": true
+}
+}
+],
+"sort": "+copyright,+album,+tracknumber"
+}
+},
+{
+"category": "Copyright & Licensing",
+"rules": {
+"name": "Licensed Music",
+"comment": "Tracks with a license tag — Creative Commons, royalty-free, and more",
+"all": [
+{
+"isPresent": {
+"license": true
+}
+}
+],
+"sort": "+license,+artist,+album"
+}
+},
+{
+"category": "Copyright & Licensing",
+"rules": {
+"name": "Has Website",
+"comment": "Tracks linking to an artist or album website — direct to the source",
+"all": [
+{
+"isPresent": {
+"website": true
+}
+}
+],
+"sort": "+artist,+album,+tracknumber"
+}
+},
+{
+"category": "Title Patterns",
+"rules": {
+"name": "Instrumental Tracks",
+"comment": "Titles containing 'instrumental' — no vocals, pure music",
+"any": [
+{
+"contains": {
+"title": "instrumental"
+}
+},
+{
+"contains": {
+"title": "Instrumental"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Title Patterns",
+"rules": {
+"name": "Acoustic Versions",
+"comment": "Titles containing 'acoustic' — stripped-back reworkings",
+"any": [
+{
+"contains": {
+"title": "acoustic"
+}
+},
+{
+"contains": {
+"title": "Acoustic"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Title Patterns",
+"rules": {
+"name": "Live Recordings",
+"comment": "Titles containing 'live' — captured in the moment",
+"any": [
+{
+"contains": {
+"title": "live"
+}
+},
+{
+"contains": {
+"title": "Live"
+}
+},
+{
+"contains": {
+"subtitle": "live"
+}
+},
+{
+"contains": {
+"subtitle": "Live"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Title Patterns",
+"rules": {
+"name": "Demo Recordings",
+"comment": "Titles containing 'demo' — rough diamonds from the studio",
+"any": [
+{
+"contains": {
+"title": "demo"
+}
+},
+{
+"contains": {
+"title": "Demo"
+}
+},
+{
+"contains": {
+"subtitle": "demo"
+}
+},
+{
+"contains": {
+"subtitle": "Demo"
+}
+},
+{
+"contains": {
+"albumversion": "demo"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Title Patterns",
+"rules": {
+"name": "Remix Versions",
+"comment": "Titles or subtitles containing 'remix' — reworked for the floor",
+"any": [
+{
+"contains": {
+"title": "remix"
+}
+},
+{
+"contains": {
+"title": "Remix"
+}
+},
+{
+"contains": {
+"subtitle": "remix"
+}
+},
+{
+"contains": {
+"subtitle": "Remix"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Title Patterns",
+"rules": {
+"name": "Remastered Editions",
+"comment": "Tracks marked as remastered — polished for a new generation",
+"any": [
+{
+"contains": {
+"title": "remaster"
+}
+},
+{
+"contains": {
+"title": "Remaster"
+}
+},
+{
+"contains": {
+"subtitle": "remaster"
+}
+},
+{
+"contains": {
+"albumversion": "remaster"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Title Patterns",
+"rules": {
+"name": "Bonus Tracks",
+"comment": "Tracks with 'bonus' in the title — the hidden extras",
+"any": [
+{
+"contains": {
+"title": "bonus"
+}
+},
+{
+"contains": {
+"title": "Bonus"
+}
+},
+{
+"contains": {
+"subtitle": "bonus"
+}
+},
+{
+"contains": {
+"albumversion": "bonus"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Title Patterns",
+"rules": {
+"name": "Extended Mixes",
+"comment": "Titles containing 'extended' — longer versions for deeper listening",
+"any": [
+{
+"contains": {
+"title": "extended"
+}
+},
+{
+"contains": {
+"title": "Extended"
+}
+},
+{
+"contains": {
+"subtitle": "extended"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Title Patterns",
+"rules": {
+"name": "Deluxe Editions",
+"comment": "Album versions marked as deluxe — expanded with extras",
+"any": [
+{
+"contains": {
+"albumversion": "deluxe"
+}
+},
+{
+"contains": {
+"albumversion": "Deluxe"
+}
+},
+{
+"contains": {
+"album": "deluxe"
+}
+},
+{
+"contains": {
+"album": "Deluxe"
+}
+}
+],
+"sort": "+album,+tracknumber"
+}
+},
+{
+"category": "Title Patterns",
+"rules": {
+"name": "Covers & Tributes",
+"comment": "Titles containing 'cover' or 'tribute' — homage tracks",
+"any": [
+{
+"contains": {
+"title": "cover"
+}
+},
+{
+"contains": {
+"title": "Cover"
+}
+},
+{
+"contains": {
+"title": "tribute"
+}
+},
+{
+"contains": {
+"title": "Tribute"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Title Patterns",
+"rules": {
+"name": "Featuring Collaborations",
+"comment": "Titles with 'feat.' or 'ft.' — collaborative moments",
+"any": [
+{
+"contains": {
+"title": "feat."
+}
+},
+{
+"contains": {
+"title": "ft."
+}
+},
+{
+"contains": {
+"title": "Feat."
+}
+},
+{
+"contains": {
+"title": "Ft."
+}
+},
+{
+"contains": {
+"title": "featuring"
+}
+},
+{
+"contains": {
+"title": "Featuring"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Title Patterns",
+"rules": {
+"name": "Numbered Sequels",
+"comment": "Titles containing 'Part' or 'Pt.' — serialised storytelling",
+"any": [
+{
+"contains": {
+"title": "Part"
+}
+},
+{
+"contains": {
+"title": "Pt."
+}
+},
+{
+"contains": {
+"title": "pt."
+}
+}
+],
+"sort": "+artist,+title"
+}
+},
+{
+"category": "Title Patterns",
+"rules": {
+"name": "Interlude & Skit",
+"comment": "Titles containing 'interlude', 'skit', or 'intro' — the spaces between",
+"any": [
+{
+"contains": {
+"title": "interlude"
+}
+},
+{
+"contains": {
+"title": "Interlude"
+}
+},
+{
+"contains": {
+"title": "skit"
+}
+},
+{
+"contains": {
+"title": "Skit"
+}
+},
+{
+"contains": {
+"title": "intro"
+}
+},
+{
+"contains": {
+"title": "Intro"
+}
+}
+],
+"sort": "random",
+"limit": 100
+}
+},
+{
+"category": "Title Patterns",
+"rules": {
+"name": "Parenthetical Versions",
+"comment": "Titles containing parentheses — alternate versions, editions, and notes",
+"all": [
+{
+"contains": {
+"title": "("
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Filepath & Organisation",
+"rules": {
+"name": "The A-List",
+"comment": "Artists starting with 'A' — top of the alphabet, top of the pile",
+"all": [
+{
+"startsWith": {
+"artist": "A"
+}
+}
+],
+"sort": "+artist,+album,+tracknumber"
+}
+},
+{
+"category": "Filepath & Organisation",
+"rules": {
+"name": "The Number Ones",
+"comment": "Tracks with numbers in the title — countable music",
+"any": [
+{
+"contains": {
+"title": "1"
+}
+},
+{
+"contains": {
+"title": "2"
+}
+},
+{
+"contains": {
+"title": "3"
+}
+},
+{
+"contains": {
+"title": "one"
+}
+},
+{
+"contains": {
+"title": "One"
+}
+},
+{
+"contains": {
+"title": "two"
+}
+},
+{
+"contains": {
+"title": "Two"
+}
+},
+{
+"contains": {
+"title": "three"
+}
+},
+{
+"contains": {
+"title": "Three"
+}
+}
+],
+"sort": "random",
+"limit": 200
+}
+},
+{
+"category": "Filepath & Organisation",
+"rules": {
+"name": "The 'The' Bands",
+"comment": "Artists starting with 'The' — the most common word in band names",
+"all": [
+{
+"startsWith": {
+"artist": "The "
+}
+}
+],
+"sort": "+artist,+album,+tracknumber",
+"limit": 500
+}
+}
+]
