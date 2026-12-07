@@ -2,7 +2,7 @@ import { Check, Search } from 'lucide-preact'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import type { Navidrome, PlaylistInfo } from '../api/client'
 import { describeGroup } from '../core/describe'
-import { categoryLabel, PRESET_CATEGORIES, PRESETS, type Preset } from '../core/presets'
+import { categoryLabel, PRESET_CATEGORIES, PRESETS, presetNames, presetText, type Preset } from '../core/presets'
 import { criteriaToDraft, type Draft } from '../core/rules'
 import { getLocale, t, tn } from '../i18n'
 import { Mosaic } from './Cover'
@@ -61,17 +61,25 @@ export function Presets({ client, playlists, onOpen, onChanged, onBack }: Props)
 
   const matching = useMemo(() => {
     const q = norm(query.trim())
-    return PRESETS.filter((p) => (!cat || p.category === cat) && (!q || norm(`${p.name} ${p.comment} ${p.category} ${categoryLabel(p.category, locale)}`).includes(q)))
+    return PRESETS.filter((p) => {
+      if (cat && p.category !== cat) return false
+      if (!q) return true
+      // Both languages match, so a name read in the docs still finds the preset.
+      const fr = presetText(p, 'fr')
+      return norm(`${p.name} ${p.comment} ${fr.name} ${fr.comment} ${p.category} ${categoryLabel(p.category, locale)}`).includes(q)
+    })
   }, [query, cat, locale])
   const shown = hideEmpty ? matching.filter((p) => !empties.has(p.name)) : matching
   const hiddenCount = matching.length - shown.length
-  const addable = shown.filter((p) => !existing.has(p.name.toLowerCase()) && items[p.name]?.state !== 'created')
+  // Saved under either language's name, it already exists.
+  const exists = (p: Preset) => presetNames(p).some((n) => existing.has(n.toLowerCase()))
+  const addable = shown.filter((p) => !exists(p) && items[p.name]?.state !== 'created')
 
   async function createOne(p: Preset): Promise<'created' | 'skipped' | 'failed'> {
-    if (existing.has(p.name.toLowerCase())) return 'skipped'
+    if (exists(p)) return 'skipped'
     setItems((s) => ({ ...s, [p.name]: { state: 'busy' } }))
     try {
-      await client.create({ name: p.name, comment: p.comment, public: false, rules: p.rules })
+      await client.create({ ...presetText(p, locale), public: false, rules: p.rules })
       setItems((s) => ({ ...s, [p.name]: { state: 'created' } }))
       return 'created'
     } catch (error) {
@@ -142,7 +150,7 @@ export function Presets({ client, playlists, onOpen, onChanged, onBack }: Props)
       <ul class="list">
         {shown.map((p) => {
           const st = items[p.name]
-          const done = st?.state === 'created' || existing.has(p.name.toLowerCase())
+          const done = st?.state === 'created' || exists(p)
           return (
             <li key={p.name} class="list-row">
               <PresetMain client={client} previewer={previewer} preset={p} onOpen={onOpen} onResult={onResult} />
@@ -220,12 +228,13 @@ function PresetMain({
   }, [previewer, p, onResult])
 
   const empty = result?.total === 0
+  const text = presetText(p, getLocale())
   return (
-    <button ref={ref} type="button" class={`list-main with-cover ${empty ? 'is-empty' : ''}`} onClick={() => onOpen(criteriaToDraft(p.rules, { name: p.name, comment: p.comment }))} title={summary(p)}>
-      <Mosaic client={client} tracks={result?.tracks ?? []} label={p.name} size={44} />
+    <button ref={ref} type="button" class={`list-main with-cover ${empty ? 'is-empty' : ''}`} onClick={() => onOpen(criteriaToDraft(p.rules, text))} title={summary(p)}>
+      <Mosaic client={client} tracks={result?.tracks ?? []} label={text.name} size={44} />
       <span class="list-text">
-        <span class="list-title">{p.name}</span>
-        <span class="list-sub">{p.comment}</span>
+        <span class="list-title">{text.name}</span>
+        <span class="list-sub">{text.comment}</span>
         {result === undefined && <span class="list-tracks loading" aria-hidden="true" />}
         {result && result.total > 0 && (
           <span class="list-tracks" title={result.tracks.map((tr) => `${tr.title} — ${tr.artist}`).join('\n')}>

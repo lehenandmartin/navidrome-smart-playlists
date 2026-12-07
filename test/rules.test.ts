@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { isKnownField } from '../src/core/fields'
-import { PRESETS } from '../src/core/presets'
+import { PRESETS, presetText } from '../src/core/presets'
 import {
   blocking,
   changeField,
@@ -190,6 +190,15 @@ describe('presets', () => {
 
   it('have unique names', () => {
     expect(new Set(PRESETS.map((p) => p.name)).size).toBe(PRESETS.length)
+  })
+
+  it('all have a distinct French name and a description', () => {
+    const names = PRESETS.map((p) => presetText(p, 'fr'))
+    for (const [i, fr] of names.entries()) {
+      expect(fr.name, PRESETS[i].name).not.toBe('')
+      expect(fr.comment, PRESETS[i].name).not.toBe(PRESETS[i].comment)
+    }
+    expect(new Set(names.map((n) => n.name.toLowerCase())).size).toBe(PRESETS.length)
   })
 })
 

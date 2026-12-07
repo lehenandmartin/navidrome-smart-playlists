@@ -5,6 +5,7 @@
  * (always matches) → `isMissing`, numeric tests on text tags → album track count, and three
  * presets dropped because Navidrome has no field for them.
  */
+import frText from './presets.fr.json'
 import data from './presets.json'
 import type { Criteria } from './rules'
 
@@ -63,4 +64,18 @@ const FR: Record<string, string> = {
 
 export function categoryLabel(cat: string, locale: string): string {
   return locale === 'fr' ? (FR[cat] ?? cat) : cat
+}
+
+const FR_TEXT: Record<string, string[]> = frText
+
+/** A preset's name and description in the interface language; `p.name` stays the key. */
+export function presetText(p: Preset, locale: string): { name: string; comment: string } {
+  const fr = locale === 'fr' ? FR_TEXT[p.name] : undefined
+  return fr ? { name: fr[0], comment: fr[1] } : { name: p.name, comment: p.comment }
+}
+
+/** Every name the preset may have been saved under, whatever the language was then. */
+export function presetNames(p: Preset): string[] {
+  const fr = FR_TEXT[p.name]
+  return fr ? [p.name, fr[0]] : [p.name]
 }
